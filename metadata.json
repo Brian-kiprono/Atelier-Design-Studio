@@ -1,0 +1,6 @@
+{
+  "name": "Atelier Design Studio",
+  "description": "Local-first browser-based visual design, design systems, and interactive prototyping studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

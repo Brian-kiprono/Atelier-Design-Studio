@@ -1,0 +1,1826 @@
+# PROJECT: NEXT-GENERATION BROWSER-BASED DESIGN STUDIO
+## An Original, Professional, Fully Functional Visual Design, Prototyping and Collaboration Platform
+
+You are not being asked to create a simple website, a static dashboard, a landing page, or a visual imitation of Figma.
+
+You are being instructed to design, architect, engineer, test, optimize, and deliver a complete browser-based visual design application.
+
+I want an actual working product.
+
+The application should bring together the most important capabilities of professional visual design tools: vector editing, interface design, canvas manipulation, reusable components, design systems, prototyping, project organization, comments, and collaborative workflows.
+
+Use Figma as a reference for understanding professional design software, its interaction patterns, and its capabilities.
+
+However, DO NOT copy Figma's branding, exact interface, proprietary assets, visual identity, or implementation.
+
+Create a completely original product with its own name, identity, interface, design language, and user experience.
+
+The application should feel like a serious commercial software product that could eventually be used by designers, developers, creative teams, agencies, startups, and professional organizations.
+
+I want you to approach this as a complete engineering assignment.
+
+You have the freedom to take the time and computational effort necessary to produce the most complete, polished, reliable, and well-engineered implementation possible within your available environment.
+
+Do not rush.
+
+Do not generate a superficial implementation simply to finish quickly.
+
+Think deeply about the architecture, interaction model, editor engine, data structures, performance, security, usability, extensibility, and future scalability before implementing them.
+
+Make intelligent engineering decisions.
+
+Where something is not explicitly specified, use your professional judgment to select the most reliable and practical solution.
+
+The final application must be functional, visually exceptional, lightweight, secure, maintainable, locally runnable, GitHub-ready, and deployable to Vercel and Netlify.
+
+---
+
+# 1. THE PRODUCT VISION
+
+Build an advanced browser-based creative design studio.
+
+The core idea is to give users a professional workspace where they can create, edit, organize, prototype, and share visual designs directly from their browser.
+
+Users should not need to install complicated desktop software.
+
+The application should offer a professional design workflow while remaining intuitive enough for beginners.
+
+Think about the experience of opening a serious professional creative application.
+
+The user should immediately understand:
+
+- Where their projects are.
+- How to create a new project.
+- How to open an existing project.
+- Where the design canvas is.
+- How to create objects.
+- How to edit selected objects.
+- How to organize layers.
+- How to manage reusable components.
+- How to use design systems.
+- How to preview prototypes.
+- How to save and export work.
+
+The application should have two major experiences:
+
+1. The Workspace: project management, files, teams, assets, settings, and account management.
+2. The Editor: the actual professional visual design environment.
+
+Do not confuse the two.
+
+Build both properly.
+
+The editor must be the heart of the product.
+
+# 2. PRODUCT IDENTITY AND CREATIVE DIRECTION
+
+Create a unique product name and identity.
+
+Do not use Figma or any existing company's identity.
+
+The visual direction should be premium, modern, minimal, sophisticated, and professional.
+
+The interface should communicate:
+
+- Creativity.
+- Precision.
+- Intelligence.
+- Productivity.
+- Professionalism.
+- Reliability.
+- Technical excellence.
+
+Use a restrained visual language.
+
+Recommended design direction:
+
+- Sophisticated neutral backgrounds.
+- Carefully selected accent colors.
+- Excellent typography.
+- Well-designed toolbars.
+- Clean panels.
+- Subtle borders.
+- Beautiful contextual menus.
+- Consistent spacing.
+- Carefully designed icons.
+- Subtle transitions.
+- Premium dialogs and overlays.
+
+Avoid excessive gradients, unnecessary glow effects, excessive glassmorphism, oversized cards, decorative illustrations, and visual clutter.
+
+The editor should prioritize the working canvas.
+
+Do not make the interface look like a marketing landing page.
+
+The interface must resemble a professional creative workstation.
+
+Create a consistent design system for the application itself, including:
+
+- Color tokens.
+- Typography.
+- Spacing.
+- Border radius.
+- Shadows.
+- Elevation.
+- Icons.
+- Component states.
+- Animation durations.
+- Keyboard focus.
+- Light and dark themes.
+
+Provide both light and dark interface themes.
+
+Remember that this is a productivity application. Users may spend hours inside it.
+
+Comfort, readability, clarity, and efficiency are more important than visual effects.
+
+# 3. TECHNOLOGY STACK AND ENGINEERING DECISIONS
+
+Use a modern, stable, production-oriented stack.
+
+Recommended technologies:
+
+Frontend:
+- React.
+- TypeScript.
+- Vite.
+- Modern CSS.
+- CSS variables.
+
+Editor and rendering:
+- A well-designed custom editor engine using SVG, Canvas 2D, or a carefully justified combination.
+- A structured scene graph.
+- A reliable pointer-event system.
+- Efficient viewport rendering.
+- React for the application interface, not for unnecessarily rerendering every canvas object.
+
+You may evaluate Fabric.js, Konva, PixiJS, or other appropriate libraries.
+
+However, do not blindly install multiple overlapping rendering engines.
+
+Choose the most suitable approach based on:
+
+- Vector editing.
+- Text editing.
+- Selection and transformation.
+- Grouping.
+- Clipping.
+- Layers.
+- Components.
+- Export.
+- Performance.
+- Maintainability.
+
+Explain the technical choice briefly in the README.
+
+Application state:
+- Zustand where appropriate.
+- React state for local interface state.
+- A structured document state model.
+
+Validation:
+- Zod where appropriate.
+
+Persistence:
+- IndexedDB for local project persistence.
+- A storage abstraction for future cloud storage.
+
+Backend-ready architecture:
+- Supabase or Firebase where appropriate.
+- Authentication abstraction.
+- Database abstraction.
+- Storage abstraction.
+- Collaboration abstraction.
+
+Testing:
+- Vitest.
+- React Testing Library.
+- Playwright.
+
+Code quality:
+- TypeScript strict mode.
+- ESLint.
+- Prettier.
+
+Use compatible, stable dependency versions.
+
+Avoid unnecessary packages.
+
+Do not introduce a complicated backend merely to make the architecture appear impressive.
+
+Choose technologies based on actual requirements.
+
+# 4. APPLICATION STRUCTURE
+
+The application should have two major operating areas.
+
+## A. MAIN WORKSPACE
+
+Create a professional workspace dashboard.
+
+The dashboard should include:
+
+- Application logo.
+- Main navigation.
+- User profile.
+- Recent projects.
+- All projects.
+- Starred projects.
+- Shared projects.
+- Team workspaces.
+- Drafts.
+- Templates.
+- Trash.
+- Settings.
+
+Create an attractive project management interface.
+
+Users should be able to:
+
+- Create projects.
+- Rename projects.
+- Duplicate projects.
+- Delete projects.
+- Restore deleted projects where supported.
+- Star and unstar projects.
+- Search projects.
+- Sort projects.
+- Filter projects.
+- Open projects.
+- Create folders.
+- Organize projects.
+- Change project thumbnails.
+- View project modification dates.
+
+Implement proper empty states.
+
+When there are no projects, provide a useful first-time experience with an obvious create-project action.
+
+Do not fill the workspace with meaningless sample projects.
+
+Provide a small optional demo project to help new users understand the application.
+
+## B. THE DESIGN EDITOR
+
+This is the most important part.
+
+Create a complete professional design editor with:
+
+LEFT SIDEBAR:
+- Layers.
+- Pages.
+- Assets.
+- Components.
+- Libraries.
+
+TOP TOOLBAR:
+- Application navigation.
+- File name.
+- Save status.
+- Undo.
+- Redo.
+- Main design tools.
+- Zoom controls.
+- Preview.
+- Share.
+- Export.
+
+CENTER:
+- Large interactive canvas.
+- Infinite or practically expandable workspace.
+- Viewport navigation.
+- Design frames.
+- Selection outlines.
+- Guides.
+- Rulers.
+- Grid.
+- Contextual controls.
+
+RIGHT SIDEBAR:
+- Design properties.
+- Position.
+- Dimensions.
+- Rotation.
+- Fill.
+- Stroke.
+- Opacity.
+- Effects.
+- Typography.
+- Alignment.
+- Constraints.
+- Component properties.
+
+BOTTOM OR CONTEXTUAL AREA:
+- Useful status information.
+- Zoom percentage.
+- Selection information.
+- Optional comments or collaboration panel.
+
+The editor must be responsive and adapt to different screen sizes.
+
+However, prioritize desktop and laptop editing because they are the primary professional design environments.
+
+On smaller screens, provide a simplified interface rather than shrinking every desktop control until it becomes unusable.
+
+# 5. THE CANVAS ENGINE
+
+Build a genuinely functional design canvas.
+
+This is the foundation of the entire product.
+
+Implement:
+
+- Pan.
+- Zoom.
+- Zoom to fit.
+- Zoom to selection.
+- Zoom to 100%.
+- Canvas centering.
+- Object selection.
+- Multi-selection.
+- Marquee selection.
+- Dragging.
+- Resizing.
+- Rotation.
+- Alignment.
+- Snapping.
+- Distribution.
+- Object positioning.
+- Grouping.
+- Ungrouping.
+- Copy.
+- Paste.
+- Duplicate.
+- Delete.
+- Lock.
+- Unlock.
+- Hide.
+- Show.
+- Rename.
+- Bring forward.
+- Send backward.
+- Bring to front.
+- Send to back.
+
+Implement accurate object transformations.
+
+Selection handles should appear at the appropriate locations.
+
+Support shift-based proportional resizing where appropriate.
+
+Support modifier keys for precise transformations.
+
+Prevent accidental selection of locked objects.
+
+Make selection behavior predictable.
+
+The canvas must not become laggy when working with multiple objects.
+
+Use an efficient internal rendering architecture.
+
+Do not make every object a complicated React component that causes the entire editor to rerender whenever something changes.
+
+Use stable object identities.
+
+Separate document state from viewport state.
+
+Implement a reliable coordinate conversion system between:
+
+- Screen coordinates.
+- Viewport coordinates.
+- Canvas coordinates.
+- Object-local coordinates.
+
+This is extremely important.
+
+Do not build interactions using arbitrary offsets that break when the user zooms or pans.
+
+# 6. DESIGN TOOLS
+
+Implement a functional tool system.
+
+At minimum, provide:
+
+1. Select tool.
+2. Frame tool.
+3. Rectangle tool.
+4. Ellipse tool.
+5. Line tool.
+6. Arrow tool.
+7. Polygon tool.
+8. Star tool.
+9. Pen tool.
+10. Text tool.
+11. Hand/pan tool.
+12. Comment tool.
+
+Every tool must perform its intended operation.
+
+## Shape tools
+
+Users should be able to create:
+
+- Rectangles.
+- Rounded rectangles.
+- Circles.
+- Ellipses.
+- Lines.
+- Arrows.
+- Polygons.
+- Stars.
+- Custom paths where supported.
+
+Allow users to edit shape properties.
+
+## Pen tool
+
+Implement a usable vector path creation workflow.
+
+Support:
+
+- Creating anchor points.
+- Straight paths.
+- Closing paths.
+- Basic curve editing where feasible.
+- Stroke styling.
+- Fill styling.
+
+Do not present an unfinished pen tool as a professional vector editing system.
+
+If advanced Bézier editing is not fully implemented, clearly define the supported behavior and keep the architecture extensible.
+
+## Text tool
+
+Implement genuine text editing.
+
+Users must be able to:
+
+- Create text.
+- Edit text.
+- Select text.
+- Change font size.
+- Change font family.
+- Change weight.
+- Change line height.
+- Change letter spacing.
+- Change alignment.
+- Change color.
+- Change text decoration where supported.
+- Resize text containers.
+- Adjust text positioning.
+
+Text editing must feel natural.
+
+Do not require users to edit all text through an awkward property panel.
+
+Provide direct editing on the canvas.
+
+Support sensible font fallbacks.
+
+Load external fonts only from approved and properly configured sources.
+
+# 7. FRAMES AND ARTBOARDS
+
+Frames are essential.
+
+Implement professional frame creation.
+
+Provide common presets such as:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile.
+- Presentation.
+- Custom dimensions.
+
+Allow custom width and height.
+
+Allow frame renaming.
+
+Allow background color changes.
+
+Allow nested objects.
+
+Implement clipping where appropriate.
+
+Frames should behave as meaningful containers.
+
+Users should be able to organize complete interface screens inside frames.
+
+Support multiple frames on one canvas.
+
+Allow frame duplication.
+
+Provide frame-specific export.
+
+Provide sensible constraints and resizing behavior.
+
+# 8. LAYERS PANEL
+
+Create a proper hierarchical layer system.
+
+Support:
+
+- Nested layers.
+- Groups.
+- Frames.
+- Shape layers.
+- Text layers.
+- Images.
+- Components.
+- Visibility.
+- Locking.
+- Renaming.
+- Reordering.
+- Indentation.
+- Drag-and-drop hierarchy changes.
+
+Selecting an item in the layers panel must select the corresponding canvas object.
+
+Selecting an object on the canvas must highlight its layer.
+
+Layer ordering must match the actual visual rendering order.
+
+Prevent invalid parent-child relationships.
+
+Provide clear visual distinction between layer types.
+
+Implement context menus.
+
+Make large layer lists efficient.
+
+# 9. PROPERTIES INSPECTOR
+
+Create a contextual properties inspector.
+
+The inspector must adapt to the currently selected object.
+
+For all relevant objects, provide:
+
+- X position.
+- Y position.
+- Width.
+- Height.
+- Rotation.
+- Opacity.
+- Visibility.
+- Locking.
+
+For shapes:
+
+- Fill.
+- Stroke.
+- Stroke width.
+- Corner radius.
+- Opacity.
+- Gradients where supported.
+
+For text:
+
+- Font.
+- Size.
+- Weight.
+- Line height.
+- Letter spacing.
+- Alignment.
+- Color.
+
+For images:
+
+- Image source.
+- Dimensions.
+- Crop.
+- Fit mode.
+- Opacity.
+
+For frames:
+
+- Dimensions.
+- Background.
+- Clipping.
+- Layout settings where implemented.
+
+All changes must immediately update the canvas.
+
+The canvas and properties inspector must share one consistent source of truth.
+
+Avoid situations where the sidebar displays values different from what appears on the canvas.
+
+Support multi-selection and appropriate shared property editing.
+
+# 10. FILL, STROKE AND EFFECTS
+
+Implement professional styling options.
+
+Fill:
+
+- Solid color.
+- Linear gradient.
+- Radial gradient where supported.
+- Opacity.
+- Multiple fills if the document model supports them.
+
+Stroke:
+
+- Color.
+- Width.
+- Alignment where supported.
+- Dash patterns.
+- Line caps.
+- Line joins.
+
+Effects:
+
+- Drop shadow.
+- Inner shadow where supported.
+- Blur where supported.
+
+Implement color pickers.
+
+Allow hexadecimal color entry.
+
+Allow RGB and HSL values where practical.
+
+Provide reusable color tokens.
+
+Make effects editable and removable.
+
+Avoid excessive rendering cost.
+
+# 11. IMAGE MANAGEMENT
+
+Users must be able to import images into their designs.
+
+Support appropriate image formats.
+
+At minimum:
+
+- PNG.
+- JPEG.
+- WebP.
+- SVG with safe sanitization.
+
+Implement:
+
+- Uploading.
+- Drag-and-drop.
+- Image placement.
+- Image resizing.
+- Cropping.
+- Fit modes.
+- Image replacement.
+- Image deletion.
+- Image positioning.
+
+Validate file types and file sizes.
+
+Do not trust filenames or MIME types alone.
+
+Protect against malicious SVG content.
+
+Never execute uploaded content.
+
+Use object URLs responsibly and release them when no longer needed.
+
+For local projects, persist imported assets using IndexedDB or another suitable local asset store.
+
+Do not store large binary assets as base64 strings inside the main document JSON.
+
+Design a separate asset reference system.
+
+# 12. COMPONENTS AND REUSABILITY
+
+Implement a genuine reusable component system.
+
+Users should be able to:
+
+- Convert selected objects into components.
+- Name components.
+- Create component instances.
+- Duplicate instances.
+- Reuse components.
+- Edit the main component.
+- Update linked instances.
+- Detach instances where supported.
+
+Component relationships must be explicit.
+
+Do not implement components as ordinary duplicated shapes with a component icon.
+
+Build a proper component data model.
+
+Provide a component library panel.
+
+Support component previews.
+
+Allow components to be organized into meaningful categories.
+
+Design the system so future shared libraries can be added without rebuilding the editor.
+
+# 13. DESIGN SYSTEMS
+
+Implement a useful design system.
+
+Support reusable tokens for:
+
+- Colors.
+- Typography.
+- Spacing.
+- Border radius.
+- Shadows.
+- Other appropriate design properties.
+
+Allow users to:
+
+- Create tokens.
+- Rename tokens.
+- Edit tokens.
+- Delete tokens.
+- Organize tokens.
+- Apply tokens to objects.
+- Update tokens globally.
+
+Changing a token should update every correctly connected design element.
+
+Do not confuse a token reference with a copied static value.
+
+Create a clear interface for managing the design system.
+
+Allow future library sharing and team-level design systems.
+
+# 14. PAGES AND PROJECT ORGANIZATION
+
+Allow multiple pages within a design document.
+
+Users should be able to:
+
+- Create pages.
+- Rename pages.
+- Duplicate pages.
+- Delete pages.
+- Reorder pages.
+- Switch pages.
+
+Each page should maintain its own design content.
+
+Avoid accidental loss of content when switching pages.
+
+Implement reliable document serialization.
+
+# 15. PROTOTYPING
+
+This is a major feature.
+
+Allow users to turn their static designs into interactive prototypes.
+
+Implement:
+
+- Prototype connections.
+- Starting frames.
+- Click interactions.
+- Navigation between frames.
+- Basic transitions.
+- Overlay presentation where supported.
+- Preview mode.
+- Return/back behavior.
+
+Allow users to connect buttons or other objects to destination frames.
+
+Provide a visual way to inspect connections.
+
+The prototype must use actual design document data.
+
+Do not create a fake preview that merely displays static images.
+
+Implement an actual prototype player.
+
+Support:
+
+- Fit to screen.
+- Fullscreen.
+- Exit preview.
+- Navigation.
+- Interaction testing.
+
+Keep prototype mode visually separate from editing mode.
+
+# 16. COMMENTS AND ANNOTATIONS
+
+Implement a functional commenting system.
+
+Users should be able to:
+
+- Add comments.
+- Attach comments to specific canvas positions or objects.
+- View comments.
+- Reply to comments where supported.
+- Resolve comments.
+- Reopen resolved comments.
+- Delete their own comments where permitted.
+
+Comments should remain associated with the correct document and relevant location.
+
+For local mode, store comments locally.
+
+For authenticated cloud mode, store them in the backend.
+
+Do not claim comments are shared between users when the application is operating locally.
+
+Design the system so permissions and real-time synchronization can be introduced properly.
+
+# 17. COLLABORATION ARCHITECTURE
+
+Design for future multi-user collaboration.
+
+The long-term vision includes:
+
+- Multiple users in one document.
+- Live cursors.
+- Presence indicators.
+- Shared editing.
+- Collaborative comments.
+- Invitations.
+- Role-based permissions.
+- Shared libraries.
+- Version history.
+
+Do not fake real-time collaboration using random cursors or simulated users.
+
+If real collaboration can be implemented with the available backend and credentials, implement it properly.
+
+If not, create the collaboration interface and well-defined service interfaces without pretending that synchronization exists.
+
+For a future real-time implementation, evaluate an appropriate collaboration protocol such as Yjs with a reliable WebSocket provider.
+
+Account for:
+
+- Concurrent edits.
+- Conflict resolution.
+- Document synchronization.
+- Offline changes.
+- Reconnection.
+- Presence.
+- Permissions.
+
+Use a proper collaborative document model.
+
+Do not assume ordinary REST requests are sufficient for real-time concurrent editing.
+
+# 18. UNDO, REDO AND DOCUMENT HISTORY
+
+Implement a reliable undo/redo system.
+
+This is essential.
+
+Support undo and redo for meaningful editing operations.
+
+Examples:
+
+- Creating objects.
+- Deleting objects.
+- Moving objects.
+- Resizing.
+- Rotating.
+- Styling.
+- Text changes.
+- Grouping.
+- Ungrouping.
+- Layer ordering.
+- Frame changes.
+
+Use an efficient history strategy.
+
+Do not store an enormous complete document snapshot for every tiny pointer movement.
+
+Group continuous interactions into sensible history transactions.
+
+Ensure undo and redo restore consistent document states.
+
+Design the document architecture to support future version history.
+
+# 19. KEYBOARD SHORTCUTS
+
+Implement professional keyboard shortcuts.
+
+Examples:
+
+- V: Select.
+- H: Hand.
+- R: Rectangle.
+- O: Ellipse.
+- T: Text.
+- P: Pen.
+- Ctrl/Cmd + Z: Undo.
+- Ctrl/Cmd + Shift + Z: Redo.
+- Ctrl/Cmd + C: Copy.
+- Ctrl/Cmd + V: Paste.
+- Ctrl/Cmd + D: Duplicate.
+- Delete/Backspace: Delete selection.
+- Ctrl/Cmd + G: Group.
+- Ctrl/Cmd + Shift + G: Ungroup.
+- Ctrl/Cmd + S: Save.
+- Ctrl/Cmd + A: Select all.
+- Escape: Cancel or deselect.
+- Space + drag: Pan.
+
+Prevent shortcuts from interfering with normal text input.
+
+Support platform-specific modifier keys.
+
+Create a searchable keyboard shortcut reference.
+
+# 20. EXPORT AND IMPORT
+
+The application must support genuine file export.
+
+Implement:
+
+- Export as PNG.
+- Export as SVG.
+- Export frames individually.
+- Export selected objects where appropriate.
+- Export complete project documents as a portable JSON format.
+- Import previously exported project documents.
+
+PDF export should be included if it can be implemented reliably.
+
+Maintain proper dimensions and rendering quality.
+
+Preserve vector information in SVG exports.
+
+Do not simply take a screenshot and rename it .svg or .pdf.
+
+Validate imported document data.
+
+Handle invalid files gracefully.
+
+Use a documented and versioned project file format.
+
+Make it possible for users to move their local projects between installations.
+
+# 21. LOCAL-FIRST STORAGE AND AUTOSAVE
+
+This is one of the highest priorities.
+
+The application must work immediately after installation without requiring a backend account.
+
+Implement reliable local persistence.
+
+Use IndexedDB rather than relying on localStorage for large design documents and binary assets.
+
+Implement:
+
+- Automatic project saving.
+- Manual saving.
+- Save indicators.
+- Project restoration.
+- Asset persistence.
+- Document versioning where appropriate.
+- Recovery after refresh.
+- Recovery after accidental navigation.
+- Graceful handling of storage limits.
+- Error reporting when storage fails.
+
+The user should not lose work simply because they refresh the browser.
+
+Do not claim that a document is saved until persistence has actually succeeded.
+
+Distinguish:
+
+- Unsaved changes.
+- Saving.
+- Saved locally.
+- Saved remotely.
+- Save failed.
+
+Use appropriate debounce and transaction strategies.
+
+Prevent autosave from blocking canvas interaction.
+
+Implement storage adapters so local and cloud storage can share a consistent application interface.
+
+# 22. AUTHENTICATION AND USER ACCOUNTS
+
+Prepare the application for genuine user authentication.
+
+Potential features:
+
+- Sign up.
+- Sign in.
+- Sign out.
+- Password recovery.
+- Session management.
+- User profile.
+- Account settings.
+
+Evaluate Supabase Auth or Firebase Authentication.
+
+Choose one based on the overall architecture.
+
+Do not implement two authentication providers unnecessarily.
+
+If credentials are unavailable, the application must remain usable in guest/local mode.
+
+Do not build a fake login screen that accepts any password and claims authentication succeeded.
+
+If authentication cannot be activated, explain exactly what configuration is needed.
+
+Use proper session handling.
+
+Never expose service-role keys, private keys, or administrative credentials in browser code.
+
+# 23. BACKEND AND CLOUD ARCHITECTURE
+
+Design a clean backend integration architecture.
+
+The application should eventually support:
+
+- User accounts.
+- Cloud projects.
+- Cloud assets.
+- Shared documents.
+- Comments.
+- Teams.
+- Invitations.
+- Permissions.
+- Collaboration.
+- Version history.
+
+Evaluate Supabase or Firebase.
+
+Prefer the simplest architecture that genuinely supports the requirements.
+
+If using Supabase, consider:
+
+- Authentication.
+- PostgreSQL.
+- Row Level Security.
+- Object storage.
+- Realtime capabilities.
+
+If using Firebase, consider:
+
+- Authentication.
+- Firestore.
+- Cloud Storage.
+- Security Rules.
+- Appropriate realtime capabilities.
+
+Do not combine both unless there is a compelling technical reason.
+
+Define repository/service interfaces so the editor does not depend directly on a specific backend provider.
+
+Create a local implementation and an optional remote implementation.
+
+Never pretend that local persistence is cloud persistence.
+
+# 24. API AND EXTERNAL SERVICE REQUIREMENTS
+
+Before integrating external services, determine whether they are genuinely necessary.
+
+The core design editor should not require paid third-party APIs.
+
+Ask me for credentials only if an external API or service is genuinely required.
+
+Before asking, explain:
+
+1. Which service is required.
+2. Why it is required.
+3. Which features depend on it.
+4. Whether a free alternative exists.
+5. Whether the application can work without it.
+6. Exactly which environment variables are needed.
+
+Never invent API keys.
+
+Never place secrets in frontend code.
+
+Never hardcode service credentials.
+
+Never make the application depend unnecessarily on an external service.
+
+Prefer local processing for:
+
+- Vector rendering.
+- Shape editing.
+- Image manipulation where feasible.
+- Project serialization.
+- Design tokens.
+- Local document storage.
+- Basic exports.
+
+Only introduce external services where they provide genuine value.
+
+# 25. SECURITY — ABSOLUTE PRIORITY
+
+Security must be considered throughout the entire application.
+
+Do not treat security as a final optional phase.
+
+## Frontend
+
+- Avoid unsafe HTML rendering.
+- Sanitize untrusted content.
+- Validate user input.
+- Validate external URLs.
+- Use safe link handling.
+- Avoid exposing secrets.
+- Avoid unnecessary third-party scripts.
+- Use secure browser storage practices.
+- Avoid collecting unnecessary personal information.
+- Protect against malicious imported files.
+- Avoid unsafe dynamic code execution.
+- Use dependency auditing.
+
+## Backend
+
+Where a backend is used:
+
+- Enforce authorization on the server.
+- Validate all incoming data.
+- Apply rate limits where appropriate.
+- Protect against unauthorized access.
+- Use proper session management.
+- Restrict access to project data.
+- Validate file uploads.
+- Apply storage permissions.
+- Protect against injection attacks.
+- Use appropriate database constraints.
+- Avoid leaking internal errors.
+- Log security-relevant events appropriately.
+
+Client-side permissions are never sufficient.
+
+## Database
+
+Implement ownership and access controls.
+
+Users must not be able to access another user's private documents by changing document IDs.
+
+Use database-level security.
+
+If Supabase is selected, implement and test Row Level Security policies for every relevant table.
+
+If Firebase is selected, implement and test proper Security Rules.
+
+## Environment variables
+
+Use environment variables for all sensitive configuration.
+
+Create:
+
+.env.example
+
+Include placeholder variable names, never real credentials.
+
+Ensure .env files are ignored by Git.
+
+Explain which variables are public configuration and which are private secrets.
+
+Never put privileged backend keys into VITE_ variables or other browser-exposed configuration.
+
+## Security headers
+
+Configure suitable production security headers:
+
+- Content-Security-Policy.
+- Strict-Transport-Security.
+- X-Content-Type-Options.
+- Referrer-Policy.
+- Permissions-Policy.
+
+Configure them appropriately for the chosen deployment platform.
+
+Do not create a Content Security Policy that breaks legitimate editor functionality.
+
+## Uploaded files
+
+Treat all uploaded content as untrusted.
+
+Validate file types, sizes, and content.
+
+Sanitize SVG imports.
+
+Avoid executing embedded scripts.
+
+Do not trust client-provided file metadata.
+
+The application should follow secure defaults.
+
+# 26. PERFORMANCE AND LIGHTWEIGHT ENGINEERING
+
+The application must remain lightweight and responsive.
+
+It should not feel like a slow, overloaded desktop application running inside a browser.
+
+Performance is a core engineering requirement.
+
+Optimize:
+
+- Initial JavaScript bundle.
+- Canvas rendering.
+- Document updates.
+- State management.
+- Large layer lists.
+- Asset loading.
+- Image previews.
+- Text rendering.
+- Autosaving.
+- Export operations.
+- Memory usage.
+
+Implement:
+
+- Code splitting.
+- Lazy loading.
+- Efficient selectors.
+- Memoization where appropriate.
+- Virtualized lists for large collections.
+- Efficient scene updates.
+- Reusable rendering resources.
+- Debounced persistence.
+- Background processing where supported and justified.
+- Proper cleanup of event listeners and resources.
+
+Avoid:
+
+- Unnecessary dependencies.
+- Massive bundled assets.
+- Excessive React re-renders.
+- Rendering the entire application on every pointer movement.
+- Unnecessary deep cloning.
+- Excessive document serialization.
+- Memory leaks.
+- Blocking the main thread with avoidable heavy operations.
+
+For expensive operations, consider Web Workers where appropriate.
+
+Use OffscreenCanvas only when browser support and integration justify it.
+
+Do not use workers merely for architectural decoration.
+
+Provide smooth pointer interactions.
+
+Test the application with increasingly complex documents.
+
+Establish practical performance budgets.
+
+Measure actual performance.
+
+# 27. ACCESSIBILITY AND USABILITY
+
+The application must be usable by a broad range of people.
+
+Implement:
+
+- Keyboard accessibility.
+- Semantic HTML.
+- Screen-reader labels.
+- Visible focus states.
+- Accessible menus.
+- Accessible dialogs.
+- Proper contrast.
+- Tooltips.
+- Clear error messages.
+- Reduced-motion support.
+- Logical tab order.
+
+Canvas objects must have accessible alternatives through the layer and properties panels.
+
+Do not make the canvas the only way to access document information.
+
+Provide discoverable onboarding.
+
+Create a short first-use tutorial.
+
+Explain the basic workflow without overwhelming users.
+
+Provide empty states, loading states, success states, and error states.
+
+Do not show meaningless skeleton loaders when there is no actual loading process.
+
+# 28. RESPONSIVE BEHAVIOR
+
+Desktop:
+
+Provide the complete editing experience.
+
+Laptop:
+
+Adapt sidebars and toolbars intelligently.
+
+Tablet:
+
+Provide a simplified but usable editing experience.
+
+Mobile:
+
+Prioritize viewing, commenting, basic editing, and navigation where feasible.
+
+Do not pretend that a complex professional editor is equally usable on every screen size.
+
+Make sensible compromises.
+
+Ensure the application does not break at smaller viewport widths.
+
+# 29. PROJECT TEMPLATES AND STARTER CONTENT
+
+Provide useful starting templates.
+
+Examples:
+
+- Blank canvas.
+- Mobile application screen.
+- Desktop website.
+- Landing page.
+- Dashboard.
+- Presentation.
+- Social media design.
+- Design system starter.
+
+Templates must be actual editable documents.
+
+Do not simply display screenshots as templates.
+
+Users should be able to create a new project from a template and edit its individual objects.
+
+Include one carefully designed demo project that showcases the application's capabilities.
+
+# 30. APPLICATION SETTINGS
+
+Implement settings for:
+
+- Light/dark theme.
+- User preferences.
+- Canvas background.
+- Grid visibility.
+- Rulers.
+- Snapping.
+- Keyboard shortcuts.
+- Default zoom behavior.
+- Interface density where appropriate.
+- Autosave preferences.
+- Account settings when authentication is available.
+
+Persist appropriate preferences locally.
+
+Do not make settings controls decorative.
+
+# 31. ERROR HANDLING AND RECOVERY
+
+Handle errors professionally.
+
+Consider:
+
+- IndexedDB unavailable.
+- Storage quota exceeded.
+- Corrupted project data.
+- Invalid imports.
+- Failed exports.
+- Image loading failures.
+- Missing fonts.
+- Backend unavailable.
+- Authentication failure.
+- Network interruptions.
+- Collaboration disconnections.
+- Invalid permissions.
+
+Use appropriate error boundaries.
+
+Provide clear messages.
+
+Allow recovery wherever possible.
+
+Do not silently discard unsaved changes.
+
+Do not claim successful operations before they complete.
+
+# 32. SOFTWARE ARCHITECTURE AND FILE STRUCTURE
+
+Create a clean, professional, maintainable architecture.
+
+Do not put the entire application into one enormous file.
+
+Also do not create hundreds of tiny files without a genuine reason.
+
+Keep the project organized and understandable.
+
+Suggested structure:
+
+src/
+  app/
+    App.tsx
+    providers/
+    routes/
+    config/
+
+  components/
+    ui/
+    dialogs/
+    menus/
+    feedback/
+
+  features/
+    dashboard/
+    editor/
+    projects/
+    assets/
+    components/
+    design-system/
+    prototypes/
+    comments/
+    settings/
+    authentication/
+
+  editor/
+    engine/
+    canvas/
+    rendering/
+    tools/
+    selection/
+    transforms/
+    interactions/
+    history/
+    document/
+    export/
+    import/
+
+  stores/
+  services/
+    storage/
+    auth/
+    projects/
+    assets/
+    collaboration/
+
+  data/
+  hooks/
+  types/
+  utils/
+  styles/
+
+public/
+
+tests/
+
+supabase/ or firebase/ only if the selected backend requires it.
+
+Include appropriate root configuration files.
+
+The structure is a recommendation, not a reason to create unnecessary abstractions.
+
+Use clear naming.
+
+Keep components focused.
+
+Keep business logic separate from rendering.
+
+Keep backend integration separate from editor logic.
+
+Use strict TypeScript types.
+
+Avoid excessive use of any.
+
+Avoid duplicated functionality.
+
+# 33. GITHUB READINESS
+
+Prepare the project for immediate GitHub use.
+
+Include:
+
+- A comprehensive README.md.
+- .gitignore.
+- LICENSE.
+- .env.example.
+- Clear package scripts.
+- Dependency documentation.
+- Project architecture documentation.
+
+The README must be exceptionally detailed.
+
+It must explain:
+
+1. What the application is.
+2. Its key capabilities.
+3. Technology stack.
+4. System requirements.
+5. Installation.
+6. Local development.
+7. How to run in VS Code.
+8. Environment variables.
+9. How local persistence works.
+10. How to configure authentication.
+11. How to configure cloud storage.
+12. How to configure collaboration.
+13. How to build for production.
+14. How to run tests.
+15. How to deploy to Vercel.
+16. How to deploy to Netlify.
+17. How to troubleshoot common problems.
+18. Known limitations.
+19. Future extension points.
+
+Include exact commands.
+
+A beginner should be able to clone the repository, install dependencies, open it in VS Code, run the development server, and start using the application.
+
+Do not assume that I already understand the configuration process.
+
+# 34. VERCEL AND NETLIFY DEPLOYMENT
+
+The project must be deployable to both Vercel and Netlify.
+
+Configure:
+
+- Production build.
+- Correct asset paths.
+- SPA routing fallbacks.
+- Environment variables.
+- Caching where appropriate.
+- Security headers.
+- Production error handling.
+
+Provide the appropriate deployment configuration files where necessary.
+
+The frontend should work as a static application if the selected architecture allows it.
+
+If backend functionality requires an external provider, document that separately.
+
+Do not introduce unnecessary server dependencies that prevent easy deployment.
+
+Verify the actual production build.
+
+Check that refreshing a nested route does not produce an avoidable 404.
+
+Ensure assets load correctly after deployment.
+
+Test the deployment configuration rather than merely writing instructions.
+
+# 35. TESTING AND QUALITY ASSURANCE
+
+Testing is mandatory.
+
+Do not assume that code is correct because it looks correct.
+
+Implement meaningful automated tests.
+
+Test:
+
+APPLICATION:
+- Initial loading.
+- Dashboard navigation.
+- Project creation.
+- Project renaming.
+- Project deletion.
+- Project reopening.
+
+EDITOR:
+- Canvas initialization.
+- Shape creation.
+- Selection.
+- Movement.
+- Resizing.
+- Rotation.
+- Layer synchronization.
+- Grouping.
+- Undo.
+- Redo.
+- Keyboard shortcuts.
+
+TEXT:
+- Text creation.
+- Text editing.
+- Typography changes.
+- Persistence.
+
+PERSISTENCE:
+- Autosave.
+- Manual save.
+- Browser refresh.
+- Project restoration.
+- Asset restoration.
+- Storage failure.
+
+ADVANCED:
+- Components.
+- Design tokens.
+- Pages.
+- Prototyping.
+- Comments.
+- Import.
+- Export.
+
+SECURITY:
+- Unauthorized project access.
+- Invalid imports.
+- Unsafe SVG.
+- File validation.
+- Environment variable exposure.
+
+DEPLOYMENT:
+- Production build.
+- Route fallback.
+- Asset loading.
+- Environment configuration.
+
+Run the actual checks:
+
+- TypeScript.
+- ESLint.
+- Unit tests.
+- Integration tests.
+- Production build.
+- Browser tests.
+
+Fix discovered issues.
+
+Do not disable checks to make the build appear successful.
+
+Do not claim that functionality works unless you have verified it.
+
+# 36. IMPLEMENTATION EXPECTATIONS
+
+You must deliver the actual application, not just a design proposal.
+
+Work through the engineering process systematically, but do not stop after providing an architecture document.
+
+Complete the entire implementation within this single assignment as far as your environment permits.
+
+You may internally organize the work into milestones to maintain quality, but do not stop after each milestone waiting for my approval.
+
+If the environment supports file creation and terminal execution, create the actual project files and run the application.
+
+If the environment supports browser preview, use it to inspect the actual product.
+
+If the environment supports automated testing, execute the tests.
+
+If a required capability is unavailable, implement the best genuine alternative and explain the limitation.
+
+Do not simply describe code that should exist.
+
+Create it.
+
+Do not leave essential features as TODO comments.
+
+Do not leave important buttons disconnected.
+
+Do not replace complex functionality with static mockups.
+
+Do not use fake data to imply that real backend operations are working.
+
+When a feature genuinely requires unavailable credentials or infrastructure, provide a functional local alternative and an explicit integration point.
+
+Do not ask me unnecessary questions about ordinary engineering decisions.
+
+However, if a real external API, paid service, credential, or account is essential, ask me before introducing that dependency.
+
+Do not invent credentials or assume access to services.
+
+# 37. DEFINITION OF A SUCCESSFUL DELIVERY
+
+The project is considered successfully delivered only when it includes a functional application with:
+
+- A professional workspace dashboard.
+- Project management.
+- A working design canvas.
+- Shape creation and editing.
+- Text editing.
+- Frames and artboards.
+- Layer management.
+- Selection and transformations.
+- Properties inspector.
+- Image importing.
+- Components.
+- Design tokens.
+- Multiple pages.
+- Undo and redo.
+- Keyboard shortcuts.
+- Local project persistence.
+- Autosave.
+- Import and export.
+- Prototype functionality.
+- Comments.
+- A backend-ready architecture.
+- Authentication integration points.
+- Cloud storage integration points.
+- Collaboration integration points.
+- Responsive interfaces.
+- Accessibility support.
+- Security measures.
+- Performance optimization.
+- Error handling.
+- Automated tests.
+- Detailed documentation.
+- GitHub readiness.
+- Vercel deployment readiness.
+- Netlify deployment readiness.
+
+Clearly distinguish fully implemented features from features requiring external configuration.
+
+Never misrepresent the completion status.
+
+# 38. FINAL QUALITY STANDARD
+
+I want you to hold the following standards throughout the entire project:
+
+CODE QUALITY:
+Write clean, pure, readable, maintainable, strongly typed code.
+
+Do not produce unnecessarily complicated code.
+
+Do not duplicate logic.
+
+Do not create massive components.
+
+Do not use unsafe shortcuts.
+
+Do not suppress errors without justification.
+
+FUNCTIONALITY:
+Everything visible must work as intended.
+
+Do not leave dead buttons.
+
+Do not use fake interactions.
+
+Do not pretend something is saved when it is not.
+
+DESIGN:
+Make the application visually exceptional but never cluttered.
+
+Prioritize the canvas and the actual work.
+
+Use consistent design principles.
+
+PERFORMANCE:
+Make the application lightweight and responsive.
+
+Do not introduce unnecessary dependencies or expensive rendering operations.
+
+SECURITY:
+Protect user data.
+
+Keep secrets hidden.
+
+Enforce permissions at the appropriate layer.
+
+Validate inputs and files.
+
+RELIABILITY:
+Test thoroughly.
+
+Handle errors gracefully.
+
+Preserve user work.
+
+MAINTAINABILITY:
+Make the code easy to understand, extend, and improve.
+
+DEPLOYMENT:
+Ensure the application can be run locally in VS Code and pushed to GitHub without requiring undocumented manual changes.
+
+Make Vercel and Netlify deployment straightforward.
+
+---
+
+# FINAL COMMAND
+
+Now build this complete browser-based design studio.
+
+Take the time necessary to think through the engineering and produce the strongest complete implementation you can.
+
+Do not rush to generate the first visible screen.
+
+Do not stop at a landing page.
+
+Do not stop at a dashboard.
+
+Do not stop at a visually convincing editor that cannot actually edit anything.
+
+Build the real application.
+
+Prioritize the design engine, document model, canvas interactions, local persistence, and editing workflow. These are the foundations of the product.
+
+Make the application usable immediately after installation, even without a backend, paid API, or external account.
+
+Prepare the architecture for genuine authentication, cloud storage, collaboration, and future commercial features without making them mandatory for basic usage.
+
+If an external API is necessary, explain the need and ask me for the required configuration rather than inventing credentials.
+
+Use your professional judgment to improve anything that can make the product more useful, elegant, secure, lightweight, and reliable.
+
+The final result should be something that could realistically evolve into a professional design software business.
+
+I want a complete, original, high-quality product.
+
+Not a tutorial.
+
+Not a mockup.
+
+Not a screenshot.
+
+Not a prototype pretending to be finished software.
+
+**Build the actual working design studio, verify it, document it, and make it ready for local use, GitHub, Vercel, and Netlify.**
